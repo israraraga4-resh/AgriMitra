@@ -1,0 +1,3 @@
+const CACHE='agrimitra-final';self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['/','/style.css','/app.js','/login.html','/register.html','/auth.js','/manifest.json','/icon-192.png','/icon-512.png','/guide-offline.html','/lang.js']))));self.addEventListener('fetch',e=>{if(e.request.method==='GET'&&new URL(e.request.url).origin===location.origin&&!new URL(e.request.url).pathname.startsWith('/api/'))e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))});
+
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('agrimitra-')&&k!==CACHE).map(k=>caches.delete(k))))));
